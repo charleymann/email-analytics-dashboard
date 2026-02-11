@@ -3,7 +3,7 @@ import sequelize from '../config/database';
 
 export interface IntegrationAttributes {
   id?: number;
-  provider: 'mailchimp' | 'activecampaign' | 'zapier';
+  provider: 'mailchimp' | 'activecampaign' | 'keap' | 'lawmatics' | 'zapier';
   apiKey: string;
   apiUrl?: string;
   serverPrefix?: string;
@@ -17,7 +17,7 @@ export interface IntegrationAttributes {
 
 class Integration extends Model<IntegrationAttributes> implements IntegrationAttributes {
   public id!: number;
-  public provider!: 'mailchimp' | 'activecampaign' | 'zapier';
+  public provider!: 'mailchimp' | 'activecampaign' | 'keap' | 'lawmatics' | 'zapier';
   public apiKey!: string;
   public apiUrl!: string;
   public serverPrefix!: string;
@@ -37,7 +37,7 @@ Integration.init(
       primaryKey: true,
     },
     provider: {
-      type: DataTypes.ENUM('mailchimp', 'activecampaign', 'zapier'),
+      type: DataTypes.ENUM('mailchimp', 'activecampaign', 'keap', 'lawmatics', 'zapier'),
       allowNull: false,
       unique: true,
     },

@@ -2,6 +2,8 @@ import { Request, Response } from 'express';
 import Integration from '../models/Integration';
 import mailchimpService from '../services/mailchimp.service';
 import activecampaignService from '../services/activecampaign.service';
+import keapService from '../services/keap.service';
+import lawmaticsService from '../services/lawmatics.service';
 
 class IntegrationsController {
   async getIntegrations(req: Request, res: Response) {
@@ -130,6 +132,10 @@ class IntegrationsController {
         result = await mailchimpService.testConnection();
       } else if (provider === 'activecampaign') {
         result = await activecampaignService.testConnection();
+      } else if (provider === 'keap') {
+        result = await keapService.testConnection();
+      } else if (provider === 'lawmatics') {
+        result = await lawmaticsService.testConnection();
       } else {
         return res.status(400).json({ message: 'Invalid provider' });
       }
@@ -151,6 +157,12 @@ class IntegrationsController {
         result = { success: true, count: campaigns.length, campaigns };
       } else if (provider === 'activecampaign') {
         const campaigns = await activecampaignService.syncCampaigns(limit);
+        result = { success: true, count: campaigns.length, campaigns };
+      } else if (provider === 'keap') {
+        const campaigns = await keapService.syncCampaigns(limit);
+        result = { success: true, count: campaigns.length, campaigns };
+      } else if (provider === 'lawmatics') {
+        const campaigns = await lawmaticsService.syncCampaigns(limit);
         result = { success: true, count: campaigns.length, campaigns };
       } else {
         return res.status(400).json({ message: 'Invalid provider' });

@@ -1,6 +1,6 @@
 # Kraken Data - Email Analytics Dashboard
 
-A powerful, feature-rich email analytics dashboard that integrates with MailChimp and ActiveCampaign to provide deep insights into email campaign performance.
+A powerful, feature-rich email analytics dashboard that integrates with MailChimp, ActiveCampaign, Keap, Lawmatics, and more via Zapier. Features AI-powered email generation using OpenAI to create new campaigns based on your winning patterns.
 
 ![Kraken Data](https://img.shields.io/badge/version-1.0.0-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -8,9 +8,10 @@ A powerful, feature-rich email analytics dashboard that integrates with MailChim
 ## Features
 
 ### 🎯 Core Features
-- **Multi-Provider Support**: Integrates with MailChimp and ActiveCampaign
+- **Multi-Provider Support**: Integrates with MailChimp, ActiveCampaign, Keap (Infusionsoft), Lawmatics, and Zapier
 - **Real-time Sync**: Automatically pull campaign data from email service providers
-- **Advanced Analytics**: Deep analysis of email performance patterns
+- **AI-Powered Email Generation**: Use OpenAI to generate email ideas, subject lines, and content based on your winning campaigns
+- **Advanced Analytics**: Deep analysis of email performance patterns with NLP
 - **Visual Dashboards**: Beautiful charts and graphs powered by Chart.js
 - **CSV Export**: Export campaign data for further analysis
 - **Role-Based Access**: Admin and Analyst user roles with different permissions
@@ -29,6 +30,14 @@ A powerful, feature-rich email analytics dashboard that integrates with MailChim
 - **Top Performer Identification**: Automatically identify and highlight best-performing campaigns
 - **AI-Powered Recommendations**: Get actionable insights to improve campaign performance
 
+### 🤖 AI-Powered Features (OpenAI Integration)
+- **Generate Email Ideas**: Create complete campaign concepts based on your top performers
+- **Smart Subject Lines**: AI generates subject lines following your winning patterns
+- **Content Generation**: Full email body creation tailored to your audience
+- **Campaign Improvement**: Get AI recommendations to optimize underperforming campaigns
+- **Pattern Recognition**: Analyze winning campaigns and generate new ones following successful patterns
+- **A/B Test Suggestions**: Receive data-driven testing recommendations
+
 ### 🎨 Design
 - Modern, minimalist design with black, white, yellow, and red color scheme
 - Fully responsive interface
@@ -43,8 +52,10 @@ A powerful, feature-rich email analytics dashboard that integrates with MailChim
 - **PostgreSQL** database
 - **Sequelize** ORM
 - **JWT** authentication
+- **OpenAI GPT-4** for AI-powered email generation
 - **Natural** library for NLP analysis
 - **bcryptjs** for password hashing
+- **Axios** for API integrations
 
 ### Frontend
 - **React 18** with TypeScript
@@ -59,8 +70,13 @@ A powerful, feature-rich email analytics dashboard that integrates with MailChim
 ### Prerequisites
 - Node.js 18+ and npm
 - PostgreSQL 12+
-- MailChimp API key (optional)
-- ActiveCampaign API credentials (optional)
+- Email Service Provider API keys (at least one):
+  - MailChimp API key + Server Prefix
+  - ActiveCampaign API URL + API Key
+  - Keap (Infusionsoft) API Key
+  - Lawmatics API Key
+- OpenAI API Key (for AI features - highly recommended)
+- Zapier account (optional, for additional integrations)
 
 ### Local Development Setup
 
@@ -88,10 +104,26 @@ A powerful, feature-rich email analytics dashboard that integrates with MailChim
    DATABASE_URL=postgresql://username:password@localhost:5432/kraken_data
    JWT_SECRET=your-super-secret-jwt-key
    JWT_EXPIRES_IN=7d
+
+   # Email Service Providers (configure at least one)
    MAILCHIMP_API_KEY=your-mailchimp-api-key
    MAILCHIMP_SERVER_PREFIX=us1
+
    ACTIVECAMPAIGN_API_URL=https://youraccount.api-us1.com
    ACTIVECAMPAIGN_API_KEY=your-activecampaign-api-key
+
+   KEAP_API_KEY=your-keap-api-key
+   KEAP_API_URL=https://api.infusionsoft.com/crm/rest/v1
+
+   LAWMATICS_API_KEY=your-lawmatics-api-key
+   LAWMATICS_API_URL=https://api.lawmatics.com/v1
+
+   # AI Features (highly recommended)
+   OPENAI_API_KEY=sk-proj-your-openai-key
+
+   # Optional integrations
+   ZAPIER_WEBHOOK_URL=your-zapier-webhook-url
+
    CORS_ORIGIN=http://localhost:3000
    ```
 
@@ -123,6 +155,57 @@ A powerful, feature-rich email analytics dashboard that integrates with MailChim
        "role": "admin"
      }'
    ```
+
+7. **Set up your email service integrations**
+
+   Once logged in, configure your integrations:
+   - Go to the **Integrations** page in Kraken Data
+   - Add your email service provider credentials (see detailed guides below)
+   - Test each connection
+   - Run initial sync to pull campaign data
+
+## Email Service Provider Setup
+
+For detailed, step-by-step instructions on setting up each integration, see **[INTEGRATION_GUIDE.md](INTEGRATION_GUIDE.md)**
+
+### Quick Links by Provider
+
+#### MailChimp Setup
+1. Get your API key from https://admin.mailchimp.com/account/api/
+2. Note your server prefix (e.g., us1, us2)
+3. Add to Kraken Data Integrations page
+4. Full guide: [MailChimp Integration](INTEGRATION_GUIDE.md#mailchimp-integration)
+
+#### ActiveCampaign Setup
+1. Get API URL and Key from Settings → Developer
+2. Format: `https://youraccountname.api-us1.com`
+3. Add to Kraken Data Integrations page
+4. Full guide: [ActiveCampaign Integration](INTEGRATION_GUIDE.md#activecampaign-integration)
+
+#### Keap (Infusionsoft) Setup
+1. Generate API key from Admin → Settings → API
+2. Use base URL: `https://api.infusionsoft.com/crm/rest/v1`
+3. Add to Kraken Data Integrations page
+4. Full guide: [Keap Integration](INTEGRATION_GUIDE.md#keap-integration)
+
+#### Lawmatics Setup
+1. Generate API key from Settings → Integrations → API
+2. Use base URL: `https://api.lawmatics.com/v1`
+3. Add to Kraken Data Integrations page
+4. Full guide: [Lawmatics Integration](INTEGRATION_GUIDE.md#lawmatics-integration)
+
+#### Zapier Setup (for other platforms)
+1. Create Zaps to pull data from any email platform
+2. Configure webhooks to send data to Kraken Data
+3. Examples: Constant Contact, SendGrid, Campaign Monitor, etc.
+4. Full guide: [Zapier Integration](INTEGRATION_GUIDE.md#zapier-integration)
+
+#### OpenAI Setup (for AI features)
+1. Get API key from https://platform.openai.com/api-keys
+2. Add to backend `.env` file: `OPENAI_API_KEY=sk-proj-...`
+3. Restart backend server
+4. AI features will be automatically enabled
+5. Full guide: [OpenAI Integration](INTEGRATION_GUIDE.md#openai-integration)
 
 ## Deployment to Render
 
@@ -237,6 +320,13 @@ This application is configured for easy deployment to Render.
 - `POST /api/integrations/:provider/test` - Test connection
 - `POST /api/integrations/:provider/sync` - Sync integration
 
+### AI Generation Endpoints (OpenAI)
+- `POST /api/ai/generate-ideas` - Generate email campaign ideas based on top performers
+- `POST /api/ai/generate-subject-lines` - Generate subject line variations
+- `POST /api/ai/generate-content` - Generate full email content
+- `POST /api/ai/improve-campaign/:campaignId` - Get AI recommendations for a specific campaign
+- `POST /api/ai/generate-from-patterns` - Generate campaigns following winning patterns
+
 ## Project Structure
 
 ```
@@ -251,6 +341,9 @@ email-analytics-dashboard/
 │   │   ├── services/        # Business logic
 │   │   │   ├── mailchimp.service.ts
 │   │   │   ├── activecampaign.service.ts
+│   │   │   ├── keap.service.ts
+│   │   │   ├── lawmatics.service.ts
+│   │   │   ├── openai.service.ts
 │   │   │   └── analysis.service.ts
 │   │   └── index.ts         # Entry point
 │   ├── package.json

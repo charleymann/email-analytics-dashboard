@@ -4,7 +4,7 @@ import sequelize from '../config/database';
 export interface CampaignAttributes {
   id?: number;
   externalId: string;
-  provider: 'mailchimp' | 'activecampaign';
+  provider: 'mailchimp' | 'activecampaign' | 'keap' | 'lawmatics';
   subject: string;
   previewText?: string;
   fromName: string;
@@ -36,7 +36,7 @@ export interface CampaignAttributes {
 class Campaign extends Model<CampaignAttributes> implements CampaignAttributes {
   public id!: number;
   public externalId!: string;
-  public provider!: 'mailchimp' | 'activecampaign';
+  public provider!: 'mailchimp' | 'activecampaign' | 'keap' | 'lawmatics';
   public subject!: string;
   public previewText!: string;
   public fromName!: string;
@@ -78,7 +78,7 @@ Campaign.init(
       unique: true,
     },
     provider: {
-      type: DataTypes.ENUM('mailchimp', 'activecampaign'),
+      type: DataTypes.ENUM('mailchimp', 'activecampaign', 'keap', 'lawmatics'),
       allowNull: false,
     },
     subject: {
